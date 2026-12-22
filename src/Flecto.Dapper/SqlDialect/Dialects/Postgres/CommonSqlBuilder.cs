@@ -27,7 +27,7 @@ internal static class CommonSqlBuilder
     => $"{column} {SqlOps.Eq} {PgSqlOps.ANY}(@{paramName})";
 
     internal static string BuildNotInArray(string column, string paramName)
-    => $"{column} {SqlOps.NotEq} {PgSqlOps.ANY}(@{paramName})";
+    => $"{column} {SqlOps.NotEq} {PgSqlOps.ALL}(@{paramName})";
 
     internal static string BuildNullCheck(string column, bool isNull)
     => isNull ? $"{column} {SqlOps.IS_NULL}" : $"{column} {SqlOps.IS_NOT_NULL}";

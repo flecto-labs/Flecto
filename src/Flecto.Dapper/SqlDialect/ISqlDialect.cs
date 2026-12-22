@@ -109,7 +109,7 @@ internal interface ISqlDialect
     /// <summary> 
     /// Builds a SQL condition for checking if an enum column is in the specified array. 
     /// </summary>
-    (string SqlCondition, object[] ParamValue) BuildEnumInArray<T>(
+    (string SqlCondition, Array ParamValue) BuildEnumInArray<T>(
         string column,
         string paramName,
         T[] rowArr,
@@ -119,7 +119,7 @@ internal interface ISqlDialect
     /// <summary> 
     /// Builds a SQL condition for checking if an enum column is not in the specified array. 
     /// </summary>
-    (string SqlCondition, object[] ParamValue) BuildEnumNotInArray<T>(
+    (string SqlCondition, Array ParamValue) BuildEnumNotInArray<T>(
         string column,
         string paramName,
         T[] rowArr,

@@ -283,7 +283,7 @@ public class BindDateTests
         Assert.Equal(
             "SELECT users.id " +
             "FROM users " +
-            $"WHERE users.created_at <> ANY(@{expectedIn})",
+            $"WHERE users.created_at <> ALL(@{expectedIn})",
             result.Sql
         );
 
@@ -490,7 +490,7 @@ public class BindDateTests
                 $"AND users.created_at >= @{gteParam} " +
                 $"AND users.created_at < @{ltParam} " +
                 $"AND users.created_at = ANY(@{inParam}) " +
-                $"AND users.created_at <> ANY(@{notInParam}) " +
+                $"AND users.created_at <> ALL(@{notInParam}) " +
                 "AND users.created_at IS NOT NULL " +
             "ORDER BY users.created_at DESC",
             result.Sql

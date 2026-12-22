@@ -193,7 +193,7 @@ public class BindGuidTests
         Assert.Equal(
             "SELECT users.id " +
             "FROM users " +
-            $"WHERE users.department_id <> ANY(@{expectedIn})",
+            $"WHERE users.department_id <> ALL(@{expectedIn})",
             result.Sql
         );
 
@@ -388,7 +388,7 @@ public class BindGuidTests
             "FROM users " +
             $"WHERE users.department_id <> @{notEqParam} " +
                 $"AND users.department_id = ANY(@{inParam}) " +
-                $"AND users.department_id <> ANY(@{notInParam}) " +
+                $"AND users.department_id <> ALL(@{notInParam}) " +
                 "AND users.department_id IS NOT NULL " +
             "ORDER BY users.department_id DESC",
             result.Sql

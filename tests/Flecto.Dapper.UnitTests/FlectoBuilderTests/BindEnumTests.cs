@@ -185,7 +185,7 @@ public class BindEnumTests
         var paramDict = result.Parameters.ParameterNames
             .ToDictionary(
                 name => name,
-                name => result.Parameters.Get<object[]>(name));
+                name => result.Parameters.Get<string[]>(name));
 
         _ = Assert.Single(paramDict);
         Assert.True(paramDict.ContainsKey(expectedParam));
@@ -224,7 +224,7 @@ public class BindEnumTests
         var paramDict = result.Parameters.ParameterNames
             .ToDictionary(
                 name => name,
-                name => result.Parameters.Get<object[]>(name));
+                name => result.Parameters.Get<int[]>(name));
 
         _ = Assert.Single(paramDict);
         Assert.True(paramDict.ContainsKey(expectedParam));
@@ -263,7 +263,7 @@ public class BindEnumTests
         var paramDict = result.Parameters.ParameterNames
             .ToDictionary(
                 name => name,
-                name => result.Parameters.Get<object[]>(name));
+                name => result.Parameters.Get<string[]>(name));
 
         _ = Assert.Single(paramDict);
         Assert.True(paramDict.ContainsKey(expectedParam));
@@ -295,14 +295,14 @@ public class BindEnumTests
         Assert.Equal(
             "SELECT users.id " +
             "FROM users " +
-            $"WHERE users.status <> ANY(@{expectedParam})",
+            $"WHERE users.status <> ALL(@{expectedParam})",
             result.Sql
         );
 
         var paramDict = result.Parameters.ParameterNames
             .ToDictionary(
                 name => name,
-                name => result.Parameters.Get<object[]>(name));
+                name => result.Parameters.Get<string[]>(name));
 
         _ = Assert.Single(paramDict);
         Assert.True(paramDict.ContainsKey(expectedParam));
@@ -334,14 +334,14 @@ public class BindEnumTests
         Assert.Equal(
             "SELECT users.id " +
             "FROM users " +
-            $"WHERE users.status <> ANY(@{expectedParam})",
+            $"WHERE users.status <> ALL(@{expectedParam})",
             result.Sql
         );
 
         var paramDict = result.Parameters.ParameterNames
             .ToDictionary(
                 name => name,
-                name => result.Parameters.Get<object[]>(name));
+                name => result.Parameters.Get<int[]>(name));
 
         _ = Assert.Single(paramDict);
         Assert.True(paramDict.ContainsKey(expectedParam));
@@ -373,14 +373,14 @@ public class BindEnumTests
         Assert.Equal(
             "SELECT users.id " +
             "FROM users " +
-            $"WHERE users.status <> ANY(@{expectedParam})",
+            $"WHERE users.status <> ALL(@{expectedParam})",
             result.Sql
         );
 
         var paramDict = result.Parameters.ParameterNames
             .ToDictionary(
                 name => name,
-                name => result.Parameters.Get<object[]>(name));
+                name => result.Parameters.Get<string[]>(name));
 
         _ = Assert.Single(paramDict);
         Assert.True(paramDict.ContainsKey(expectedParam));
@@ -538,7 +538,7 @@ public class BindEnumTests
             "FROM users " +
             $"WHERE users.status <> @{notEqParam} " +
                 $"AND users.status = ANY(@{inParam}) " +
-                $"AND users.status <> ANY(@{notInParam}) " +
+                $"AND users.status <> ALL(@{notInParam}) " +
             "ORDER BY users.status DESC",
             result.Sql
         );

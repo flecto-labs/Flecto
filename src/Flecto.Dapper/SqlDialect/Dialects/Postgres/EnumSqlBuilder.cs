@@ -46,14 +46,14 @@ internal static class EnumSqlBuilder
     /// <param name="rowArr">The array of enum values to check against.</param>
     /// <param name="filterMode">The mode to use for representing enum values in SQL (Name, Value, ValueString).</param>
     /// <returns>A tuple containing the SQL condition string and the array of parameter values.</returns>
-    internal static (string SqlCondition, object[] ParamValue) BuildInArray<T>(
+    internal static (string SqlCondition, Array ParamValue) BuildInArray<T>(
         string column,
         string paramName,
         T[] rowArr,
         EnumFilterMode filterMode)
         where T : struct, Enum
     {
-        var values = rowArr.Select(x => ConvertValue(x, filterMode)).ToArray();
+        var values = ConvertArray(rowArr, filterMode);
 
         return ($"{column} {SqlOps.Eq} {PgSqlOps.ANY}(@{paramName})", values);
     }
@@ -67,16 +67,30 @@ internal static class EnumSqlBuilder
     /// <param name="rowArr">The array of enum values to check against.</param>
     /// <param name="filterMode">The mode to use for representing enum values in SQL (Name, Value, ValueString).</param>
     /// <returns>A tuple containing the SQL condition string and the array of parameter values.</returns>
-    internal static (string SqlCondition, object[] ParamValue) BuildNotInArray<T>(
+    internal static (string SqlCondition, Array ParamValue) BuildNotInArray<T>(
         string column,
         string paramName,
         T[] rowArr,
         EnumFilterMode filterMode)
         where T : struct, Enum
     {
-        var values = rowArr.Select(x => ConvertValue(x, filterMode)).ToArray();
+        var values = ConvertArray(rowArr, filterMode);
 
-        return ($"{column} {SqlOps.NotEq} {PgSqlOps.ANY}(@{paramName})", values);
+        return ($"{column} {SqlOps.NotEq} {PgSqlOps.ALL}(@{paramName})", values);
+    }
+
+    /// <summary>
+    /// Converts enum values to a typed array (<c>int[]</c> or <c>string[]</c>).
+    /// Npgsql cannot infer the parameter type from <c>object[]</c>.
+    /// </summary>
+    private static Array ConvertArray<T>(T[] values, EnumFilterMode filterMode)
+        where T : struct, Enum
+    {
+        var converted = values.Select(x => ConvertValue(x, filterMode));
+
+        return filterMode == EnumFilterMode.Value
+            ? converted.Cast<int>().ToArray()
+            : converted.Cast<string>().ToArray();
     }
 
     /// <summary>

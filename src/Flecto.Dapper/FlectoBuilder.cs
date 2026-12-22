@@ -923,7 +923,7 @@ public class FlectoBuilder
         T[]? rowArr,
         ArrayComparisonOperator op,
         EnumFilterMode filterMode,
-        Func<string, string, T[], EnumFilterMode, (string, object[])> buildConditionSql)
+        Func<string, string, T[], EnumFilterMode, (string, Array)> buildConditionSql)
         where T : struct, Enum
     {
         if (rowArr is null || rowArr.Length == 0) return;

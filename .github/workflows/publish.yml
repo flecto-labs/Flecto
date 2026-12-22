@@ -26,13 +26,16 @@ jobs:
       run: dotnet restore
 
     - name: Build
-      run: dotnet build --configuration Release
+      run: dotnet build --configuration Release -p:Version=${{ steps.get_version.outputs.version }}
+
+    - name: Test
+      run: dotnet test --configuration Release --no-build
 
     - name: Pack Flecto.Core
-      run: dotnet pack ./src/Flecto.Core/Flecto.Core.csproj --configuration Release -p:PackageVersion=${{ steps.get_version.outputs.version }}
+      run: dotnet pack ./src/Flecto.Core/Flecto.Core.csproj --configuration Release -p:Version=${{ steps.get_version.outputs.version }}
 
     - name: Pack Flecto.Dapper
-      run: dotnet pack ./src/Flecto.Dapper/Flecto.Dapper.csproj --configuration Release -p:PackageVersion=${{ steps.get_version.outputs.version }}
+      run: dotnet pack ./src/Flecto.Dapper/Flecto.Dapper.csproj --configuration Release -p:Version=${{ steps.get_version.outputs.version }}
 
     - name: Publish to NuGet
       run: |

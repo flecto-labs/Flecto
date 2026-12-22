@@ -70,7 +70,7 @@ internal class PostgresSqlDialect : ISqlDialect
         where T : struct, Enum
     => EnumSqlBuilder.BuildComparison(column, paramName, value, op, filterMode);
 
-    public (string SqlCondition, object[] ParamValue) BuildEnumInArray<T>(
+    public (string SqlCondition, Array ParamValue) BuildEnumInArray<T>(
         string column,
         string paramName,
         T[] rowArr,
@@ -78,7 +78,7 @@ internal class PostgresSqlDialect : ISqlDialect
         where T : struct, Enum
     => EnumSqlBuilder.BuildInArray(column, paramName, rowArr, filterMode);
 
-    public (string SqlCondition, object[] ParamValue) BuildEnumNotInArray<T>(
+    public (string SqlCondition, Array ParamValue) BuildEnumNotInArray<T>(
         string column,
         string paramName,
         T[] rowArr,

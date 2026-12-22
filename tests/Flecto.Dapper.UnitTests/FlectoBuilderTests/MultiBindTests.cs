@@ -240,12 +240,12 @@ public class MultiBandTests
                 $"AND (users.profile->'is_active')::boolean = @{bool1.Param} " +
                 $"AND users.created_at = ANY(@{date0.Param}) " +
                 $"AND users.created_at = ANY(@{date1.Param}) " +
-                $"AND users.status <> ANY(@{enumName0.Param}) " +
-                $"AND users.status <> ANY(@{enumName1.Param}) " +
-                $"AND users.status <> ANY(@{enumValue2.Param}) " +
-                $"AND users.status <> ANY(@{enumValue3.Param}) " +
-                $"AND users.status <> ANY(@{enumValueString4.Param}) " +
-                $"AND users.status <> ANY(@{enumValueString5.Param}) " +
+                $"AND users.status <> ALL(@{enumName0.Param}) " +
+                $"AND users.status <> ALL(@{enumName1.Param}) " +
+                $"AND users.status <> ALL(@{enumValue2.Param}) " +
+                $"AND users.status <> ALL(@{enumValue3.Param}) " +
+                $"AND users.status <> ALL(@{enumValueString4.Param}) " +
+                $"AND users.status <> ALL(@{enumValueString5.Param}) " +
                 $"AND users.access & @{flagsEnum0.Param} <> 0 " +
                 $"AND users.access & @{flagsEnum1.Param} <> 0 " +
                 $"AND users.department_id IS NOT NULL " +
@@ -292,12 +292,12 @@ public class MultiBandTests
         Assert.Equal(date1.Val.In, paramDict[date1.Param]);
 
 
-        Assert.Equal(new object[] { "Unknown", "Inactive" }, paramDict[enumName0.Param]!);
-        Assert.Equal(new object[] { "Unknown", "Inactive" }, paramDict[enumName1.Param]!);
-        Assert.Equal(new object[] { 0, 2 }, paramDict[enumValue2.Param]!);
-        Assert.Equal(new object[] { 0, 2 }, paramDict[enumValue3.Param]!);
-        Assert.Equal(new object[] { "0", "2" }, paramDict[enumValueString4.Param]!);
-        Assert.Equal(new object[] { "0", "2" }, paramDict[enumValueString5.Param]!);
+        Assert.Equal(new string[] { "Unknown", "Inactive" }, paramDict[enumName0.Param]!);
+        Assert.Equal(new string[] { "Unknown", "Inactive" }, paramDict[enumName1.Param]!);
+        Assert.Equal(new int[] { 0, 2 }, paramDict[enumValue2.Param]!);
+        Assert.Equal(new int[] { 0, 2 }, paramDict[enumValue3.Param]!);
+        Assert.Equal(new string[] { "0", "2" }, paramDict[enumValueString4.Param]!);
+        Assert.Equal(new string[] { "0", "2" }, paramDict[enumValueString5.Param]!);
 
         Assert.Equal(
             Convert.ToInt64(flagsEnum0.Val.HasFlag, CultureInfo.InvariantCulture),

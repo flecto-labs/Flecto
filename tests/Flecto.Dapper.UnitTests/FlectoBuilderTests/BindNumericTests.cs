@@ -301,7 +301,7 @@ public class BindNumericTests
         Assert.Equal(
             "SELECT users.id " +
             "FROM users " +
-            $"WHERE users.value <> ANY(@{expectedIn})",
+            $"WHERE users.value <> ALL(@{expectedIn})",
             result.Sql
         );
 
@@ -671,7 +671,7 @@ public class BindNumericTests
                 $"AND users.value >= @{gteParam} " +
                 $"AND users.value < @{ltParam} " +
                 $"AND users.value = ANY(@{inParam}) " +
-                $"AND users.value <> ANY(@{notInParam}) " +
+                $"AND users.value <> ALL(@{notInParam}) " +
                 "AND users.value IS NOT NULL " +
             "ORDER BY users.value DESC",
             result.Sql
