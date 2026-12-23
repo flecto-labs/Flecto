@@ -35,9 +35,10 @@ composable filtering with sorting and null checks.
 ### Installation
 
 ```bash
-dotnet add package Flecto
 dotnet add package Flecto.Dapper
 ```
+
+`Flecto.Core` (filters and validation) is installed automatically as a dependency.
 
 ### Basic HTTP Usage with SearchMetadata
 
@@ -81,6 +82,7 @@ This pattern provides a **ready-to-use response with pagination on the frontend.
 ```csharp
 var filter = new NumericFilter<decimal> { Gte = 5000m };
 var builder = new FlectoBuilder("employees", DialectType.Postgres)
+    .SelectAll()
     .BindNumeric(filter, "salary");
 
 var (sql, parameters) = builder.Build();

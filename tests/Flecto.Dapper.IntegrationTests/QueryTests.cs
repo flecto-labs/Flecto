@@ -84,9 +84,7 @@ public class QueryTests(PostgresFixture db)
         );
     }
 
-    [KnownBugFact(
-        "Clone() copies the 'select was set' flag, so the README example throws"
-    )]
+    [Fact]
     public async Task Clone_AfterSelectCount_AllowsNewSelect()
     {
         var count = Query()
@@ -97,7 +95,7 @@ public class QueryTests(PostgresFixture db)
         await AssertIds([1, 3, 5], db.Ids(count.Clone()));
     }
 
-    [KnownBugFact("Clone() does not copy the pagination ban")]
+    [Fact]
     public void Clone_OfCountQuery_StillForbidsPaging() =>
         Assert.Throws<ArgumentException>(() =>
             Query()
@@ -105,6 +103,18 @@ public class QueryTests(PostgresFixture db)
                 .Clone()
                 .ApplyPaging(new() { Limit = 1, Page = 2 })
         );
+
+    [Fact]
+    public async Task Clone_OfPagedQuery_CountsAllRows()
+    {
+        var page = Query()
+            .BindBool(new() { Eq = true }, "is_active")
+            .BindNumeric(SortById(false), "id")
+            .ApplyPaging(new() { Limit = 2, Page = 2 });
+
+        Assert.Equal(3, await db.ExecuteCount(page.Clone().SelectCount()));
+        await AssertIds([5], db.OrderedIds(page));
+    }
 
     [KnownBugFact("fromTable is inserted into SQL as is")]
     public void Constructor_RejectsInjectionInTableName() =>

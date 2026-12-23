@@ -345,4 +345,36 @@ public class CloneTests
         Assert.Contains("@users_is_active_Eq_1", original.Sql);
         Assert.DoesNotContain("@users_is_active_Eq_2", original.Sql);
     }
+
+    [Fact]
+    public void Clone_AfterSelect_AllowsReplacingSelectOnce()
+    {
+        var clone = new FlectoBuilder(Table, DialectType.Postgres)
+            .SelectCount()
+            .Clone()
+            .SelectAll()
+            .ApplyPaging(pagingFilter);
+
+        Assert.Equal("SELECT * FROM users LIMIT @_Limit OFFSET @_Offset", clone.Build().Sql);
+        _ = Assert.Throws<InvalidOperationException>(clone.SelectCount);
+    }
+
+    [Fact]
+    public void Clone_OfCountQuery_ForbidsPaging()
+    {
+        var clone = new FlectoBuilder(Table, DialectType.Postgres).SelectCount().Clone();
+
+        _ = Assert.Throws<ArgumentException>(() => clone.ApplyPaging(pagingFilter));
+    }
+
+    [Fact]
+    public void SelectCount_AfterApplyPaging_IgnoresPaging()
+    {
+        var result = new FlectoBuilder(Table, DialectType.Postgres)
+            .ApplyPaging(pagingFilter)
+            .SelectCount()
+            .Build();
+
+        Assert.Equal("SELECT COUNT(*) FROM users", result.Sql);
+    }
 }

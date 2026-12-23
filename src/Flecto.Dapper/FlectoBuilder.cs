@@ -107,7 +107,7 @@ public class FlectoBuilder
 
     /// <summary>
     /// Selects a count of all rows from the target table in the query.
-    /// This method sets the SELECT clause to <c>SELECT COUNT(*)</c> and disables ORDER BY since ordering is irrelevant for counting.
+    /// This method sets the SELECT clause to <c>SELECT COUNT(*)</c> and disables ORDER BY and LIMIT/OFFSET since they are irrelevant for counting.
     /// </summary>
     /// <returns>The current <see cref="FlectoBuilder"/> instance for chaining.</returns>
     public FlectoBuilder SelectCount()
@@ -651,6 +651,8 @@ public class FlectoBuilder
     /// duplicating all query state including select columns, conditions, pagination,
     /// parameters, and sorting configurations.
     /// This allows further modifications on the cloned instance without affecting the original instance.
+    /// The SELECT clause is copied too, but the clone may replace it once by calling
+    /// <see cref="Select(FromTable)"/>, <see cref="SelectAll"/> or <see cref="SelectCount"/>.
     /// </summary>
     /// <returns>A new <see cref="FlectoBuilder"/> instance with the same configuration as the current instance.</returns>
     public FlectoBuilder Clone()
@@ -658,7 +660,6 @@ public class FlectoBuilder
         var clone = new FlectoBuilder(_fromTable, _dialectType)
         {
             _selectColumns = _selectColumns,
-            _selectWasSet = _selectWasSet,
 
             _searchCounter = _searchCounter,
             _searchTsVectorCounter = _searchTsVectorCounter,
@@ -672,6 +673,7 @@ public class FlectoBuilder
 
 
             _exceptOrderBy = _exceptOrderBy,
+            _forbidPagination = _forbidPagination,
 
             _paging = _paging,
 
@@ -747,7 +749,7 @@ public class FlectoBuilder
     /// <param name="sql">The <see cref="StringBuilder"/> containing the SQL to append to.</param>
     private void AppendPagingIfPresent(StringBuilder sql)
     {
-        if (_paging == null) return;
+        if (_forbidPagination || _paging == null) return;
 
         _ = sql.Append($" {Sql.LIMIT} @_Limit");
         _parameters.Add("_Limit", _paging.Value.Limit);
